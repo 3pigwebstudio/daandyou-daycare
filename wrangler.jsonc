@@ -22,5 +22,11 @@
       "binding": "MEDIA",
       "bucket_name": "daandyou-daycare-media"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 18 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
 }

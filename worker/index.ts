@@ -39,6 +39,10 @@ interface ContentRow {
   updated_at: string;
 }
 
+interface MediaAssetRow {
+  key: string;
+}
+
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
   status,
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
@@ -46,6 +50,80 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 
 const safeJson = (value: string) => {
   try { return JSON.parse(value) as unknown; } catch { return {}; }
+};
+
+const mediaKeyFromUrl = (value: string) => {
+  if (!value.startsWith('/media/')) return null;
+  const key = decodeURIComponent(value.slice('/media/'.length));
+  return key && !key.includes('..') ? key : null;
+};
+
+const extractMediaUrls = (coverImage: string | null, dataJson: string) => {
+  const urls = new Set<string>();
+  if (coverImage && mediaKeyFromUrl(coverImage)) urls.add(coverImage);
+  const data = safeJson(dataJson);
+  if (data && typeof data === 'object' && 'images' in data && Array.isArray(data.images)) {
+    data.images.forEach((value) => {
+      if (typeof value === 'string' && mediaKeyFromUrl(value)) urls.add(value);
+    });
+  }
+  return urls;
+};
+
+const isMediaReferenced = async (env: Env, url: string) => {
+  const row = await env.DB.prepare(
+    'SELECT id FROM content_items WHERE cover_image = ? OR instr(data_json, ?) > 0 LIMIT 1',
+  ).bind(url, url).first<{ id: string }>();
+  return Boolean(row);
+};
+
+const markMediaAttached = async (env: Env, urls: Iterable<string>) => {
+  for (const url of urls) {
+    const key = mediaKeyFromUrl(url);
+    if (!key) continue;
+    try {
+      await env.DB.prepare('UPDATE media_assets SET attached = 1 WHERE key = ?').bind(key).run();
+    } catch (error) {
+      console.error('사진 연결 상태를 기록하지 못했습니다.', error);
+    }
+  }
+};
+
+const deleteMediaIfUnused = async (env: Env, url: string) => {
+  const key = mediaKeyFromUrl(url);
+  if (!key || await isMediaReferenced(env, url)) return false;
+  await env.MEDIA.delete(key);
+  await env.DB.prepare('DELETE FROM media_assets WHERE key = ?').bind(key).run();
+  return true;
+};
+
+const cleanupMediaUrls = async (env: Env, urls: Iterable<string>) => {
+  for (const url of urls) {
+    try {
+      await deleteMediaIfUnused(env, url);
+    } catch (error) {
+      console.error('미사용 사진을 정리하지 못했습니다.', error);
+    }
+  }
+};
+
+const cleanupOrphanedMedia = async (env: Env) => {
+  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const result = await env.DB.prepare(
+    'SELECT key FROM media_assets WHERE attached = 0 AND created_at < ? ORDER BY created_at ASC LIMIT 100',
+  ).bind(cutoff).all<MediaAssetRow>();
+  let deleted = 0;
+  for (const asset of result.results || []) {
+    const url = `/media/${asset.key}`;
+    if (await isMediaReferenced(env, url)) {
+      await env.DB.prepare('UPDATE media_assets SET attached = 1 WHERE key = ?').bind(asset.key).run();
+      continue;
+    }
+    await env.MEDIA.delete(asset.key);
+    await env.DB.prepare('DELETE FROM media_assets WHERE key = ?').bind(asset.key).run();
+    deleted += 1;
+  }
+  console.log(`미사용 사진 자동 정리 완료: ${deleted}개 삭제`);
 };
 
 const serializeRow = (row: ContentRow) => ({
@@ -141,6 +219,7 @@ async function handleAdmin(request: Request, env: Env, pathname: string): Promis
         (id, type, title, slug, summary, body, event_date, status, cover_image, data_json, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
         .bind(id, item.type, item.title, item.slug, item.summary, item.body, item.eventDate, item.status, item.coverImage, item.dataJson, now, now).run();
+      await markMediaAttached(env, extractMediaUrls(item.coverImage, item.dataJson));
       return json({ id, slug: item.slug }, 201);
     } catch (error) {
       return json({ error: error instanceof Error ? error.message : '저장하지 못했습니다.' }, 400);
@@ -152,18 +231,28 @@ async function handleAdmin(request: Request, env: Env, pathname: string): Promis
     const id = decodeURIComponent(contentMatch[1]!);
     if (request.method === 'PUT') {
       try {
+        const previous = await env.DB.prepare('SELECT * FROM content_items WHERE id = ? LIMIT 1').bind(id).first<ContentRow>();
+        if (!previous) return json({ error: '수정할 항목을 찾을 수 없습니다.' }, 404);
         const item = await parsePayload(request);
+        const previousUrls = extractMediaUrls(previous.cover_image, previous.data_json);
+        const nextUrls = extractMediaUrls(item.coverImage, item.dataJson);
         await env.DB.prepare(`UPDATE content_items SET
           type = ?, title = ?, slug = ?, summary = ?, body = ?, event_date = ?, status = ?, cover_image = ?, data_json = ?, updated_at = ?
           WHERE id = ?`)
           .bind(item.type, item.title, item.slug, item.summary, item.body, item.eventDate, item.status, item.coverImage, item.dataJson, new Date().toISOString(), id).run();
+        await markMediaAttached(env, nextUrls);
+        await cleanupMediaUrls(env, [...previousUrls].filter((url) => !nextUrls.has(url)));
         return json({ id, slug: item.slug });
       } catch (error) {
         return json({ error: error instanceof Error ? error.message : '수정하지 못했습니다.' }, 400);
       }
     }
     if (request.method === 'DELETE') {
+      const previous = await env.DB.prepare('SELECT * FROM content_items WHERE id = ? LIMIT 1').bind(id).first<ContentRow>();
+      if (!previous) return json({ error: '삭제할 항목을 찾을 수 없습니다.' }, 404);
+      const previousUrls = extractMediaUrls(previous.cover_image, previous.data_json);
       await env.DB.prepare('DELETE FROM content_items WHERE id = ?').bind(id).run();
+      await cleanupMediaUrls(env, previousUrls);
       return json({ deleted: true });
     }
   }
@@ -175,13 +264,28 @@ async function handleAdmin(request: Request, env: Env, pathname: string): Promis
     if (file.size > 8 * 1024 * 1024) return json({ error: '사진은 한 장당 8MB 이하여야 합니다.' }, 400);
     const extension = (file.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi, '').toLowerCase();
     const key = `content/${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${extension}`;
+    const url = `/media/${key}`;
     await env.MEDIA.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type } });
-    return json({ key, url: `/media/${key}` }, 201);
+    try {
+      await env.DB.prepare(`INSERT INTO media_assets
+        (key, url, original_name, content_type, size_bytes, attached, created_at)
+        VALUES (?, ?, ?, ?, ?, 0, ?)`)
+        .bind(key, url, file.name, file.type, file.size, new Date().toISOString()).run();
+    } catch (error) {
+      await env.MEDIA.delete(key);
+      throw error;
+    }
+    return json({ key, url }, 201);
   }
 
   const mediaMatch = pathname.match(/^\/api\/admin\/media\/(.+)$/);
   if (mediaMatch && request.method === 'DELETE') {
-    await env.MEDIA.delete(decodeURIComponent(mediaMatch[1]!));
+    const key = decodeURIComponent(mediaMatch[1]!);
+    if (!key || key.includes('..')) return json({ error: '잘못된 사진 경로입니다.' }, 400);
+    const url = `/media/${key}`;
+    if (await isMediaReferenced(env, url)) return json({ error: '사용 중인 사진은 삭제할 수 없습니다.' }, 409);
+    await env.MEDIA.delete(key);
+    await env.DB.prepare('DELETE FROM media_assets WHERE key = ?').bind(key).run();
     return json({ deleted: true });
   }
 
@@ -213,5 +317,8 @@ export default {
       console.error(error);
       return json({ error: '서버 처리 중 문제가 발생했습니다.' }, 500);
     }
+  },
+  async scheduled(_controller: unknown, env: Env, context: { waitUntil(promise: Promise<unknown>): void }) {
+    context.waitUntil(cleanupOrphanedMedia(env));
   },
 };
