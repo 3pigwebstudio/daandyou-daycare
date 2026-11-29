@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>다앤유 센터 관리</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="login" id="login">
+    <form class="login-card" id="login-form">
+      <span>DA&amp;YOU · CENTER ADMIN</span>
+      <h1>센터 관리</h1>
+      <p>센터소식, 식단, 활동갤러리를 등록하고 공개 상태를 관리합니다.</p>
+      <label>관리자 비밀번호<input id="admin-key" type="password" autocomplete="current-password" required></label>
+      <button type="submit">관리 화면 열기</button>
+      <small id="login-error" role="alert"></small>
+    </form>
+  </div>
+
+  <div class="admin" id="admin" hidden>
+    <header class="admin-header">
+      <div><span class="brand-mark">다앤유</span><strong>센터 콘텐츠 관리</strong></div>
+      <div><a href="/" target="_blank">홈페이지 보기</a><button id="logout" type="button">로그아웃</button></div>
+    </header>
+    <main class="admin-main">
+      <aside class="admin-nav" aria-label="콘텐츠 종류">
+        <p>콘텐츠</p>
+        <button class="is-active" data-type="news" type="button"><span>센터소식</span><b id="count-news">0</b></button>
+        <button data-type="meal" type="button"><span>식단</span><b id="count-meal">0</b></button>
+        <button data-type="gallery" type="button"><span>활동갤러리</span><b id="count-gallery">0</b></button>
+        <div class="public-links"><p>공개 페이지</p><a href="/news/" target="_blank">센터소식</a><a href="/meals/" target="_blank">식단</a><a href="/gallery/" target="_blank">활동갤러리</a></div>
+      </aside>
+
+      <section class="content-list">
+        <header><div><span id="list-eyebrow">CENTER NEWS</span><h2 id="list-title">센터소식</h2></div><button class="primary" id="new-item" type="button">새 글 작성</button></header>
+        <div class="list" id="item-list"></div>
+      </section>
+
+      <section class="editor" id="editor" aria-labelledby="editor-title" hidden>
+        <header><div><span>CONTENT EDITOR</span><h2 id="editor-title">새 글 작성</h2></div><button aria-label="편집 닫기" id="editor-close" type="button">×</button></header>
+        <form id="content-form">
+          <input id="content-id" type="hidden">
+          <div class="form-row">
+            <label>날짜<input id="event-date" type="date" required></label>
+            <label>공개 상태<select id="status"><option value="draft">임시저장</option><option value="published">홈페이지 공개</option></select></label>
+          </div>
+          <label><span id="title-label">제목</span><input id="title" maxlength="100" required placeholder="제목을 입력해 주세요"></label>
+          <label>한 줄 소개<textarea id="summary" maxlength="240" rows="2" placeholder="목록에서 보일 짧은 설명"></textarea></label>
+          <label><span id="body-label">내용</span><textarea id="body" rows="8" placeholder="내용을 입력해 주세요"></textarea></label>
+
+          <div class="meal-fields" id="meal-fields" hidden>
+            <label>점심 메뉴<textarea id="lunch-menu" rows="3" placeholder="예: 잡곡밥, 소고기미역국, 고등어구이"></textarea></label>
+            <label>간식 메뉴<textarea id="snack-menu" rows="2" placeholder="예: 바나나, 두유"></textarea></label>
+          </div>
+
+          <fieldset class="image-field">
+            <legend id="image-legend">대표 사진</legend>
+            <input accept="image/*" id="cover-upload" type="file">
+            <div class="image-preview" id="image-preview"><span>선택한 사진이 여기에 표시됩니다.</span></div>
+          </fieldset>
+
+          <fieldset class="gallery-fields" id="gallery-fields" hidden>
+            <legend>갤러리 사진 추가</legend>
+            <input accept="image/*" id="gallery-upload" multiple type="file">
+            <div class="gallery-preview" id="gallery-preview"></div>
+          </fieldset>
+
+          <div class="form-actions"><button class="danger" id="delete-item" type="button" hidden>삭제</button><span id="save-state" role="status"></span><button class="primary" type="submit">저장하기</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>
+

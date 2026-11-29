@@ -3,7 +3,24 @@
   "name": "daandyou-daycare",
   "account_id": "33bbead179352dbf25a04dfdd153fce5",
   "compatibility_date": "2026-11-07",
+  "main": "./worker/index.ts",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daandyou-daycare-content",
+      "database_id": "9a2f7d85-de6c-4c13-88bd-276386416879",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "daandyou-daycare-media"
+    }
+  ]
 }
