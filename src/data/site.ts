@@ -49,7 +49,7 @@ export const center = {
   secondaryPhone: '010-6614-3660',
   address: '서울특별시 강서구 공항대로 329, 7층',
   postalCode: '07591',
-  hours: '월–금 08:00–19:00 · 토 08:00–17:00',
+  hours: '월–금 08:00–19:00 / 토 08:00–17:00',
   transportArea: '강서구 전역 및 인접 양천구',
   mapEmbedEnabled: true,
 } as const;
@@ -116,13 +116,13 @@ export const team: TeamMember[] = [
   {
     field: 'ADMINISTRATION',
     name: '이종수',
-    role: '사무국장 · 사회복지사',
+    role: '사무국장 / 사회복지사',
     expertise: '서강대학교 경영학 전공, HR자산운용 경영관리 총괄 경력',
   },
   {
     field: 'REHABILITATION',
     name: '원예은',
-    role: '재활간호팀장 · 작업치료사',
+    role: '재활간호팀장 / 작업치료사',
     expertise: '재활병원·지역사회 방문재활 작업치료 10년 경력',
   },
   {
@@ -136,11 +136,11 @@ export const team: TeamMember[] = [
 export const programs: Program[] = [
   {
     index: '01',
-    overline: 'GAIT DATA & FALL PREVENTION',
+    overline: '보행과 낙상 예방',
     title: '데이터 기반 보행·낙상 기능훈련',
     description: '이센케어 보행측정기로 무릎 움직임과 보행 패턴을 주기적으로 살펴 개인별 보행·균형 활동을 계획합니다.',
-    proof: '보행 분석 · 주기적 측정 · 맞춤 기능훈련',
-    topic: '보행 · 균형 · 낙상 예방',
+    proof: '보행 분석, 주기적 측정, 개인별 기능훈련',
+    topic: '보행, 균형, 낙상 예방',
     image: media.movement,
     gallery: [
       { ...media.movement, caption: '다리를 높이 들어 장애물을 넘는 보행훈련' },
@@ -150,45 +150,45 @@ export const programs: Program[] = [
   },
   {
     index: '02',
-    overline: 'PARKINSON · BIG MOVEMENT',
+    overline: '파킨슨 재활',
     title: 'LSVT BIG 기반 파킨슨 재활운동',
-    description: '큰 움직임을 바탕으로 걷기, 균형, 자세와 일상동작을 어르신의 상태에 맞춰 반복적으로 연습합니다.',
+    description: '큰 움직임 원리를 적용해 걷기, 균형, 자세와 일상동작을 반복해서 연습합니다.',
     proof: '재활 전문인력 전원 LSVT BIG 전문가과정 수료',
-    topic: '큰 움직임 · 보행 · 일상동작',
+    topic: '큰 움직임, 보행, 일상동작',
     image: media.hero,
     gallery: [
-      { ...media.hero, caption: '전문인력과 함께하는 큰 움직임 활동' },
+      { ...media.hero, caption: '전문인력이 진행하는 큰 움직임 활동' },
       { src: '/images/gallery/walking-practice.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 보행선을 따라 걷는 모습', status: 'final', caption: '안전하게 보행선을 따라 걷습니다.' },
       { src: '/images/gallery/seated-stretching.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 앉아서 큰 움직임 활동에 참여하는 모습', status: 'final', caption: '안정된 자세에서 몸을 크게 움직입니다.' },
     ],
   },
   {
     index: '03',
-    overline: 'SWALLOWING FUNCTION',
+    overline: '연하 기능',
     title: '연하 기능 전문 재활운동',
-    description: '편안한 식사를 위해 얼굴·입 주변 근육의 움직임을 살피고 구강운동과 스트레칭을 함께합니다.',
-    proof: '얼굴·구강 근육 운동 · 자세 지원 · 식사 관찰',
-    topic: '연하 · 구강운동 · 스트레칭',
+    description: '얼굴과 입 주변 근육의 움직임을 확인하고 구강운동과 스트레칭으로 식사를 준비합니다.',
+    proof: '얼굴과 구강 근육 운동, 자세 지원, 식사 관찰',
+    topic: '연하, 구강운동, 스트레칭',
     image: media.swallow,
     gallery: [
-      { ...media.swallow, caption: '얼굴과 구강 움직임을 세심하게 살핍니다.' },
-      { ...media.mealSupport, caption: '식사 자세와 참여 모습을 함께 확인합니다.' },
-      { src: '/images/gallery/meal-guidance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사 상태를 살피는 모습', status: 'final', caption: '식사 상태를 곁에서 세심하게 확인합니다.' },
+      { ...media.swallow, caption: '얼굴과 구강 움직임을 확인합니다.' },
+      { ...media.mealSupport, caption: '식사 자세와 참여 모습을 확인합니다.' },
+      { src: '/images/gallery/meal-guidance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사 상태를 살피는 모습', status: 'final', caption: '식사 중 자세와 반응을 확인합니다.' },
       { src: '/images/gallery/meal-assistance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사를 돕는 모습', status: 'final', caption: '어르신의 속도에 맞춰 식사를 돕습니다.' },
     ],
   },
   {
     index: '04',
-    overline: 'COGNITION & DAILY LIFE',
+    overline: '인지와 일상',
     title: '작업치료사 맞춤형 인지재활',
-    description: '작업치료사가 인지 상태와 생활 경험을 살펴 익숙한 일상과 자신감을 이어가는 활동을 구성합니다.',
-    proof: '작업치료사 설계 · 개인별 인지·일상 활동',
-    topic: '인지 · 일상생활 · 참여',
+    description: '작업치료사가 인지 상태와 생활 경험을 확인해 익숙한 일상 활동을 구성합니다.',
+    proof: '작업치료사 설계, 개인별 인지와 일상 활동',
+    topic: '인지, 일상생활, 참여',
     image: media.cognition,
     gallery: [
       { ...media.cognition, caption: '태블릿을 활용한 인지활동' },
-      { src: '/images/gallery/group-ball-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 공 활동에 참여하는 모습', status: 'final', caption: '함께 주고받으며 인지와 움직임을 연결합니다.' },
-      { src: '/images/gallery/ring-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 링을 활용한 활동에 참여하는 모습', status: 'final', caption: '도구를 활용해 몸과 마음을 함께 움직입니다.' },
+      { src: '/images/gallery/group-ball-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 공 활동에 참여하는 모습', status: 'final', caption: '공을 주고받으며 순서 기억과 몸의 움직임을 연습합니다.' },
+      { src: '/images/gallery/ring-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 링을 활용한 활동에 참여하는 모습', status: 'final', caption: '링의 색과 위치를 확인하며 팔 움직임을 연습합니다.' },
     ],
   },
 ];
@@ -208,37 +208,37 @@ export const specialServices = [
 ] as const;
 
 export const dailyMoments: DailyMoment[] = [
-  { index: '01', label: 'TOGETHER', title: '반갑게 맞이하는\n아침', description: '익숙한 얼굴과 따뜻한 인사로 하루를 시작합니다.' },
-  { index: '02', label: 'MEAL', title: '맛있고 편안한\n식사', description: '식사 모습과 안전을 곁에서 세심하게 살핍니다.' },
-  { index: '03', label: 'ACTIVITY', title: '나에게 맞는\n활동과 움직임', description: '몸 상태와 속도에 맞춘 재활운동에 즐겁게 참여합니다.' },
-  { index: '04', label: 'EMOTION', title: '마음까지 즐거운\n예체능 활동', description: '음악·미술·공예 활동으로 정서적 안정과 즐거움을 나눕니다.' },
+  { index: '01', label: '아침', title: '반갑게 맞이하는\n아침', description: '도착하면 건강 상태와 그날의 컨디션을 확인합니다.' },
+  { index: '02', label: '식사', title: '맛있고 편안한\n식사', description: '식사 자세와 섭취 상태를 가까이에서 확인합니다.' },
+  { index: '03', label: '활동', title: '나에게 맞는\n활동과 움직임', description: '몸 상태와 속도에 맞춰 재활운동을 진행합니다.' },
+  { index: '04', label: '정서', title: '마음까지 즐거운\n예체능 활동', description: '음악, 미술, 공예 활동으로 즐거운 시간을 보냅니다.' },
 ];
 
 export const trustFacts = [
-  { index: '01', title: '재활 전문기업의 경험', description: '방문재활부터 통합돌봄까지 이어온 전문성' },
-  { index: '02', title: '측정 기반 맞춤 훈련', description: '보행을 주기적으로 살펴 계획하는 기능훈련' },
-  { index: '03', title: '전문인력의 협력', description: '작업치료·간호·복지가 함께 살피는 하루' },
+  { index: '01', title: '재활 현장 경험', description: '방문재활과 통합돌봄 현장에서 쌓은 경험' },
+  { index: '02', title: '측정 기반 훈련', description: '보행 상태를 주기적으로 확인해 계획하는 기능훈련' },
+  { index: '03', title: '전문인력 협력', description: '작업치료, 간호, 사회복지 인력이 구성하는 하루' },
 ] as const;
 
 export const faqs: FaqItem[] = [
   {
     question: '이용 대상은 어떻게 확인하나요?',
-    answer: '만 65세 이상으로 노인성 질환 때문에 장기요양이 필요한 분, 또는 만 65세 미만으로 치매·뇌혈관질환·파킨슨병 등 법정 노인성 질병이 있는 분이 이용할 수 있습니다. 잘 모르셔도 괜찮습니다. 전화로 상황을 말씀해 주시면 차근차근 안내해 드립니다.',
+    answer: '만 65세 이상으로 장기요양이 필요한 분이 이용할 수 있습니다. 만 65세 미만은 치매·뇌혈관질환·파킨슨병 등 법정 노인성 질병이 있는 경우 대상이 될 수 있습니다. 전화 상담 시 연령, 질환, 장기요양등급을 확인합니다.',
   },
   {
     question: '어떤 프로그램에 참여할 수 있나요?',
-    answer: '재활운동, 인지·신체 활동, 일상생활과 건강·정서 지원, 급식과 등원·귀가 차량 지원을 함께 제공합니다. 식사와 삼킴을 포함해 부모님께 어떤 도움이 맞을지는 상담하면서 세심하게 살펴드립니다.',
+    answer: '재활운동, 인지·신체 활동, 일상생활과 건강·정서 지원, 급식, 등원·귀가 차량 지원을 제공합니다. 상담 시 부모님의 몸 상태와 생활 습관을 확인해 필요한 활동을 안내합니다.',
   },
   {
     question: '차량 지원은 어느 지역까지 가능한가요?',
-    answer: '센터 차량으로 어르신의 등원과 귀가를 도와드립니다. 강서구 전역과 인접 양천구가 대상이며, 거주지와 이용 일정에 따라 달라질 수 있으니 주소를 말씀해 주시면 가능한 방법을 확인해 드립니다.',
+    answer: '강서구 전역과 인접 양천구에서 등원·귀가 차량을 운행합니다. 실제 이용 가능 여부는 거주지 주소와 이용 일정으로 확인합니다.',
   },
   {
     question: '운영시간과 이용 절차는 어떻게 되나요?',
-    answer: '월요일부터 금요일은 오전 8시부터 오후 7시까지, 토요일은 오전 8시부터 오후 5시까지 운영합니다. 처음 문의하셔도 필요한 절차와 준비 사항을 순서대로 안내해 드립니다.',
+    answer: '월요일부터 금요일은 오전 8시부터 오후 7시까지, 토요일은 오전 8시부터 오후 5시까지 운영합니다. 전화 상담 후 이용 대상 확인, 방문 상담, 일정 협의 순으로 진행합니다.',
   },
   {
     question: '상담 전에 무엇을 준비하면 되나요?',
-    answer: '장기요양등급, 현재 생활에서 불편한 점, 희망 이용 일정을 알고 계시면 상담에 도움이 됩니다. 정확히 모르셔도 괜찮으니 편하게 연락해 주세요.',
+    answer: '장기요양등급, 현재 질환과 복용약, 생활에서 불편한 점, 희망 이용 일정을 확인해 주세요. 모르는 항목은 상담 중 확인할 수 있습니다.',
   },
 ];
