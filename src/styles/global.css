@@ -634,3 +634,19 @@ html.brand-intro-reveal .site-shell{opacity:1;transform:scale(1);filter:blur(0);
 .hero-board-title,.section-head,.company-story-head>div,.service-heading,.day-head>div,.team-grid>div,.guide-intro{overflow-wrap:break-word;min-width:0}
 @media(max-width:850px){.xi-section-label{margin-bottom:10px;font-size:12px}.xi-detail-head h2 span{color:var(--teal)}}
 .program-gallery-nav{font-size:12px;font-weight:760}
+
+/* v2.11 — Customer-directed specialty story and warmer care message. */
+.program-section-head{max-width:1040px}
+.program-section-title{display:flex;align-items:baseline;justify-content:center;gap:.34em;white-space:nowrap}
+.program-section-title span{color:#356278;font-size:.72em;font-weight:680;letter-spacing:-.04em}
+.program-section-title strong,.xi-program-head h2 strong{position:relative;z-index:0;color:var(--ink);font-weight:830}
+.program-section-title strong::after,.xi-program-head h2 strong::after{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;bottom:.08em;height:.24em;border-radius:999px;background:rgba(244,205,69,.72)}
+.program-section-head .section-copy{max-width:820px}
+.xi-program-head h2 span{color:#356278;font-size:.63em;font-weight:690;letter-spacing:-.04em}
+.xi-program-head h2 strong{display:inline-block}
+@media(max-width:850px){
+ .program-section-title{display:block;white-space:normal}
+ .program-section-title span{display:block;margin-bottom:.12em}
+ .program-section-title strong{display:inline-block}
+ .xi-detail-head>p:last-child,.xi-program-body p,.xi-program-proof,.xi-service-list p,.xi-expertise-list span{word-break:normal;overflow-wrap:anywhere}
+}

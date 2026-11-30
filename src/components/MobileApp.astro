@@ -9,10 +9,10 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
   <section aria-label="모바일 바로가기" class="xi-view xi-home" data-view="home">
     <nav aria-label="세 가지 주요 정보" class="xi-portal">
       <a class="xi-tile xi-tile-a" data-xi-target="about" href="#mobile-about" style={`--tile-image: url("/images/center-living.jpg")`}><span class="xi-tile-index">01 / 다앤유 소개</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>다앤유 소개</strong><span class="xi-tile-copy">방문재활에서 센터 운영까지</span></a>
-      <a class="xi-tile xi-tile-b" data-xi-target="programs" href="#mobile-programs" style={`--tile-image: url("${media.movement.src}")`}><span class="xi-tile-index">02 / 프로그램</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>4대 특화 재활</strong><span class="xi-tile-copy">보행, 파킨슨, 연하, 인지</span></a>
+      <a class="xi-tile xi-tile-b" data-xi-target="programs" href="#mobile-programs" style={`--tile-image: url("${media.movement.src}")`}><span class="xi-tile-index">02 / 프로그램</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>4대 특화 재활</strong><span class="xi-tile-copy">보행, 파킨슨, 삼킴, 인지</span></a>
       <a class="xi-tile xi-tile-c" data-xi-target="visit" href="#mobile-visit" style={`--tile-image: url("${media.signage.src}")`}><span class="xi-tile-index">03 / 이용 안내</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>이용 및 위치 안내</strong><span class="xi-tile-copy">상담, 위치, 운영시간</span></a>
     </nav>
-    <p class="xi-footnote">재활 현장에서 쌓은 경험으로 부모님의 하루를 살핍니다.</p>
+    <p class="xi-footnote">돌봄은 따뜻하게, 재활은 전문적으로 운영합니다.</p>
   </section>
 
   <section aria-labelledby="xi-about-title" class="xi-view xi-detail" data-view="about" hidden>
@@ -27,7 +27,7 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
       <div class="xi-company-list">{companyExperience.map((item, index) => <article><small>0{index + 1}</small><div><strong>{item.title}</strong><p>{item.description}</p></div></article>)}</div>
     </section>
     <section aria-labelledby="xi-expertise-title" class="xi-expertise">
-      <h3 id="xi-expertise-title">현장 경험을 갖춘 전문가가 돌봅니다.</h3>
+      <h3 id="xi-expertise-title">전문성과 경험을 갖춘 전문인력이 함께합니다.</h3>
       <div class="xi-expertise-list">{team.map((member) => <p><strong>{member.role}</strong><span>{member.expertise}</span></p>)}</div>
     </section>
     <a class="xi-inline-cta" data-xi-target="programs" href="#mobile-programs">전문 프로그램 살펴보기</a>
@@ -35,7 +35,7 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 
   <section aria-labelledby="xi-program-title" class="xi-view xi-detail xi-program-view" data-view="programs" hidden>
     <button aria-label="메인 메뉴로 돌아가기" class="xi-back" data-xi-target="home" type="button">〈 <span>메인으로</span></button>
-    <div class="xi-detail-head"><h2 id="xi-program-title">측정과 전문인력으로<br />구성한 4대 특화 재활</h2><p>보행과 낙상 예방, 파킨슨, 연하, 인지 기능을 분야별로 지원합니다.</p></div>
+    <div class="xi-detail-head xi-program-head"><h2 id="xi-program-title"><span>다앤유만의</span><br /><strong>4대 특화 재활</strong></h2><p>보행 분석부터 파킨슨 특화 재활, 삼킴 기능 강화, 인지 기능 향상까지 재활 전문인력이 어르신의 건강한 일상을 지원합니다.</p></div>
     <div aria-label="프로그램 카드 슬라이더" class="xi-carousel-wrap">
       <div aria-label="프로그램 소개 카드. 좌우로 넘기거나 이전·다음 버튼을 누르세요." class="xi-card-track" id="xi-card-track" tabindex="0">
         {programs.map((program, index) => (

@@ -38,7 +38,7 @@ const mapEmbedUrl = center.address
     <nav aria-label="빠른 메뉴" class="hero-board-menu">
       <div class="hero-board-menu-head"><small>바로가기</small><strong>필요한 정보를<br />선택하세요.</strong></div>
       <a class="hero-menu-card hero-menu-about" href="#why"><small>01</small><strong>다앤유 소개</strong><span>재활 현장 경험</span><b aria-hidden="true">↗</b></a>
-      <a class="hero-menu-card hero-menu-program" href="#care"><small>02</small><strong>4대 특화 재활</strong><span>측정과 전문인력</span><b aria-hidden="true">↗</b></a>
+      <a class="hero-menu-card hero-menu-program" href="#care"><small>02</small><strong>4대 특화 재활</strong><span>보행·파킨슨·삼킴·인지</span><b aria-hidden="true">↗</b></a>
       <a class="hero-menu-card hero-menu-visit" href="#guide"><small>03</small><strong>이용 안내</strong><span>상담부터 이용까지</span><b aria-hidden="true">↗</b></a>
     </nav>
   </div>
@@ -52,12 +52,12 @@ const mapEmbedUrl = center.address
   <div class="container company-experience" aria-label="다앤유 재활 전문기업 활동">
     {companyExperience.map((item, index) => <article class="company-experience-item"><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.title}</strong><p>{item.description}</p></article>)}
   </div>
-  <div class="container company-statement"><span>다앤유 재활 전문기업</span><strong>재활 현장의 경험으로<br />부모님의 하루를 설계합니다.</strong></div>
+  <div class="container company-statement"><span>다앤유 재활 전문기업</span><strong>돌봄은 따뜻하게, 재활은 전문적으로.<br />다앤유가 어르신의 건강하고 활기찬 하루를 만들어갑니다.</strong></div>
 </section>
 
 <section class="section program-section" id="care">
   <div class="container">
-    <div class="section-head"><h2 class="section-title">측정과 전문인력으로<br />구성한 4대 특화 재활</h2><p class="section-copy">보행 상태를 측정하고 파킨슨, 연하, 인지 기능을 각 분야 전문인력이 지원합니다.</p></div>
+    <div class="section-head program-section-head"><h2 class="section-title program-section-title"><span>다앤유만의</span> <strong>4대 특화 재활</strong></h2><p class="section-copy">보행 분석부터 파킨슨 특화 재활, 삼킴 기능 강화, 인지 기능 향상까지.<br />재활 전문인력이 어르신의 건강한 일상을 지원합니다.</p></div>
     <div class="program-bento">
       <article class="program-bento-lead">
         <span class="program-no">프로그램 운영 원칙</span>
@@ -98,7 +98,7 @@ const mapEmbedUrl = center.address
 
 <section class="section team-section" id="people">
   <div class="container team-grid">
-    <div><h2 class="section-title">현장 경험을 갖춘<br />전문가가 돌봅니다.</h2><p class="section-copy">작업치료, 간호, 사회복지 인력이 부모님의 몸 상태와 일상을 확인합니다.</p></div>
+    <div><h2 class="section-title">전문성과 경험을 갖춘<br />전문인력이 함께합니다.</h2><p class="section-copy">작업치료, 간호, 사회복지 현장 경험을 갖춘 인력이 부모님의 몸 상태와 일상을 확인합니다.</p></div>
     <div class="team-words">{team.map((member) => <div class="team-word"><strong>{member.name} / {member.role}</strong><span>{member.expertise}</span></div>)}</div>
   </div>
 </section>

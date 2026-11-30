@@ -41,7 +41,7 @@ export const center = {
   name: '강서다앤유재활 데이케어센터',
   shortName: '강서다앤유재활 데이케어센터',
   description:
-    '재활 전문기업 다앤유가 운영하는 서울 강서구의 강서다앤유재활 데이케어센터입니다. 데이터 기반 보행·낙상 기능훈련, LSVT BIG 기반 파킨슨 재활운동, 연하 기능 운동, 작업치료사 맞춤형 인지재활을 제공합니다.',
+    '재활 전문기업 다앤유가 운영하는 서울 강서구의 강서다앤유재활 데이케어센터입니다. 데이터 기반 보행·낙상 예방, LSVT BIG 국제자격을 보유한 전문인력의 파킨슨 재활운동, Stim Plus를 활용한 삼킴 기능 운동, 작업치료사 맞춤형 인지재활을 제공합니다.',
   logoUrl: 'https://cdn.imweb.me/thumbnail/20251118/380d41f33f811.png',
   websiteUrl: 'https://daandyou.com/',
   publicUrl: 'https://dnucare.co.kr/',
@@ -136,8 +136,8 @@ export const team: TeamMember[] = [
 export const programs: Program[] = [
   {
     index: '01',
-    overline: '보행과 낙상 예방',
-    title: '데이터 기반 보행·낙상 기능훈련',
+    overline: '걷는 즐거움',
+    title: '데이터 기반 보행훈련 및 낙상 예방',
     description: '이센케어 보행측정기로 무릎 움직임과 보행 패턴을 주기적으로 살펴 개인별 보행·균형 활동을 계획합니다.',
     proof: '보행 분석, 주기적 측정, 개인별 기능훈련',
     topic: '보행, 균형, 낙상 예방',
@@ -150,10 +150,10 @@ export const programs: Program[] = [
   },
   {
     index: '02',
-    overline: '파킨슨 재활',
+    overline: '움직이는 자신감',
     title: 'LSVT BIG 기반 파킨슨 재활운동',
     description: '큰 움직임 원리를 적용해 걷기, 균형, 자세와 일상동작을 반복해서 연습합니다.',
-    proof: '재활 전문인력 전원 LSVT BIG 전문가과정 수료',
+    proof: '재활 전문인력 전원 LSVT BIG 국제자격 보유',
     topic: '큰 움직임, 보행, 일상동작',
     image: media.hero,
     gallery: [
@@ -164,11 +164,11 @@ export const programs: Program[] = [
   },
   {
     index: '03',
-    overline: '연하 기능',
-    title: '연하 기능 전문 재활운동',
-    description: '얼굴과 입 주변 근육의 움직임을 확인하고 구강운동과 스트레칭으로 식사를 준비합니다.',
-    proof: '얼굴과 구강 근육 운동, 자세 지원, 식사 관찰',
-    topic: '연하, 구강운동, 스트레칭',
+    overline: '건강한 식사',
+    title: '삼킴 기능 강화를 위한 전문 재활운동',
+    description: '얼굴과 입 주변 근육의 움직임을 살피고 Stim Plus(스팀플러스)를 활용한 전기자극, 구강운동과 스트레칭을 진행합니다.',
+    proof: 'Stim Plus 전기자극, 구강운동, 스트레칭',
+    topic: '삼킴 기능, 구강운동, 식사 지원',
     image: media.swallow,
     gallery: [
       { ...media.swallow, caption: '얼굴과 구강 움직임을 확인합니다.' },
@@ -179,10 +179,10 @@ export const programs: Program[] = [
   },
   {
     index: '04',
-    overline: '인지와 일상',
-    title: '작업치료사 맞춤형 인지재활',
-    description: '작업치료사가 인지 상태와 생활 경험을 확인해 익숙한 일상 활동을 구성합니다.',
-    proof: '작업치료사 설계, 개인별 인지와 일상 활동',
+    overline: '생각하는 힘',
+    title: '작업치료사가 제공하는 맞춤형 인지재활',
+    description: '작업치료사가 개인별 인지 특성을 고려해 뇌 기능 활성화와 일상생활을 연계한 활동을 구성하고, 익숙한 일상과 자신감이 이어지도록 활동 참여를 지원합니다.',
+    proof: '작업치료사 설계, 개인별 인지 특성, 일상생활 연계',
     topic: '인지, 일상생활, 참여',
     image: media.cognition,
     gallery: [
@@ -209,15 +209,15 @@ export const specialServices = [
 
 export const dailyMoments: DailyMoment[] = [
   { index: '01', label: '아침', title: '반갑게 맞이하는\n아침', description: '도착하면 건강 상태와 그날의 컨디션을 확인합니다.' },
-  { index: '02', label: '식사', title: '맛있고 편안한\n식사', description: '식사 자세와 섭취 상태를 가까이에서 확인합니다.' },
-  { index: '03', label: '활동', title: '나에게 맞는\n활동과 움직임', description: '몸 상태와 속도에 맞춰 재활운동을 진행합니다.' },
+  { index: '02', label: '식사', title: '맛있고 편안한\n식사', description: '영양을 골고루 갖춘 균형 잡힌 식사를 제공하고 편안하고 안전한 식사 시간을 지원합니다.' },
+  { index: '03', label: '활동', title: '나에게 맞는\n활동과 움직임', description: '개인별 신체 기능과 활동 수준에 맞춰 재활운동을 진행합니다.' },
   { index: '04', label: '정서', title: '마음까지 즐거운\n예체능 활동', description: '음악, 미술, 공예 활동으로 즐거운 시간을 보냅니다.' },
 ];
 
 export const trustFacts = [
   { index: '01', title: '재활 현장 경험', description: '방문재활과 통합돌봄 현장에서 쌓은 경험' },
-  { index: '02', title: '측정 기반 훈련', description: '보행 상태를 주기적으로 확인해 계획하는 기능훈련' },
-  { index: '03', title: '전문인력 협력', description: '작업치료, 간호, 사회복지 인력이 구성하는 하루' },
+  { index: '02', title: '측정 기반 보행훈련', description: '보행 상태를 주기적으로 분석해 계획하는 낙상 예방 훈련' },
+  { index: '03', title: '국제자격과 작업치료', description: 'LSVT BIG 국제자격과 작업치료 전문성을 갖춘 재활 인력' },
 ] as const;
 
 export const faqs: FaqItem[] = [
@@ -227,7 +227,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: '어떤 프로그램에 참여할 수 있나요?',
-    answer: '재활운동, 인지·신체 활동, 일상생활과 건강·정서 지원, 급식, 등원·귀가 차량 지원을 제공합니다. 상담 시 부모님의 몸 상태와 생활 습관을 확인해 필요한 활동을 안내합니다.',
+    answer: '데이터 기반 보행훈련과 낙상 예방, LSVT BIG 기반 파킨슨 재활운동, Stim Plus를 활용한 삼킴 기능 운동, 작업치료사 맞춤형 인지재활을 제공합니다. 상담 시 부모님의 몸 상태와 생활 습관을 확인해 필요한 활동을 안내합니다.',
   },
   {
     question: '차량 지원은 어느 지역까지 가능한가요?',
