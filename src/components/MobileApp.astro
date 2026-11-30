@@ -1,6 +1,6 @@
 ---
 import PhoneLink from './PhoneLink.astro';
-import { center, contact, dailyMoments, faqs, media, programs, team, trustFacts } from '../data/site';
+import { center, companyExperience, contact, dailyMoments, faqs, media, programs, specialServices, team, trustFacts } from '../data/site';
 
 const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(center.address)}`;
 ---
@@ -8,20 +8,25 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 <div class="xi-mobile-app" id="xi-mobile-app">
   <section aria-label="모바일 바로가기" class="xi-view xi-home" data-view="home">
     <nav aria-label="세 가지 주요 정보" class="xi-portal">
-      <a class="xi-tile xi-tile-a" data-xi-target="about" href="#mobile-about"><span class="xi-tile-index">01 / 다앤유 소개</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>다앤유 소개</strong><span class="xi-tile-copy">안심되는 돌봄</span></a>
-      <a class="xi-tile xi-tile-b" data-xi-target="programs" href="#mobile-programs"><span class="xi-tile-index">02 / 프로그램</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>전문 프로그램</strong><span class="xi-tile-copy">몸과 마음을 살피는 활동</span></a>
-      <a class="xi-tile xi-tile-c" data-xi-target="visit" href="#mobile-visit"><span class="xi-tile-index">03 / 이용 안내</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>이용 및 위치 안내</strong><span class="xi-tile-copy">처음부터 친절하게</span></a>
+      <a class="xi-tile xi-tile-a" data-xi-target="about" href="#mobile-about" style={`--tile-image: url("/images/center-living.jpg")`}><span class="xi-tile-index">01 / 다앤유 소개</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>다앤유 소개</strong><span class="xi-tile-copy">재활 전문기업의 경험</span></a>
+      <a class="xi-tile xi-tile-b" data-xi-target="programs" href="#mobile-programs" style={`--tile-image: url("${media.movement.src}")`}><span class="xi-tile-index">02 / 프로그램</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>4대 특화 재활</strong><span class="xi-tile-copy">측정과 전문인력</span></a>
+      <a class="xi-tile xi-tile-c" data-xi-target="visit" href="#mobile-visit" style={`--tile-image: url("${media.signage.src}")`}><span class="xi-tile-index">03 / 이용 안내</span><span aria-hidden="true" class="xi-tile-arrow">↗</span><strong>이용 및 위치 안내</strong><span class="xi-tile-copy">처음부터 친절하게</span></a>
     </nav>
     <p class="xi-footnote">부모님의 편안한 하루를 다앤유가 함께합니다.</p>
   </section>
 
   <section aria-labelledby="xi-about-title" class="xi-view xi-detail" data-view="about" hidden>
     <button aria-label="메인 메뉴로 돌아가기" class="xi-back" data-xi-target="home" type="button">〈 <span>메인으로</span></button>
-    <div class="xi-detail-head"><p class="xi-overline">ABOUT · DA&amp;YOU</p><h2 id="xi-about-title">가족은 안심하고,<br /><em>부모님은 편안하게.</em></h2><p>오랜 장기요양 현장 경험과 재활 전문성을 바탕으로 부모님의 몸과 마음, 일상을 세심하게 살핍니다.</p></div>
+    <div class="xi-detail-head"><p class="xi-overline">ABOUT · DA&amp;YOU</p><h2 id="xi-about-title">재활을 해온 다앤유가<br /><em>돌봄의 하루를 설계합니다.</em></h2><p>방문재활과 통합돌봄, 자립생활훈련 현장에서 이어온 경험으로 부모님의 몸과 마음, 일상을 세심하게 살핍니다.</p></div>
     <figure class="xi-photo"><img alt={media.signage.alt} src={media.signage.src} /></figure>
     <div class="xi-facts">
       {trustFacts.map((fact) => <article><b>{fact.index}</b><span><strong>{fact.title}</strong><small>{fact.description}</small></span></article>)}
     </div>
+    <section class="xi-company-history" aria-labelledby="xi-company-title">
+      <p class="xi-overline">REHABILITATION COMPANY</p>
+      <h3 id="xi-company-title">데이케어 이전부터<br />재활을 계속해 왔습니다.</h3>
+      <div class="xi-company-list">{companyExperience.map((item, index) => <article><small>0{index + 1}</small><div><strong>{item.title}</strong><p>{item.description}</p></div></article>)}</div>
+    </section>
     <section aria-labelledby="xi-expertise-title" class="xi-expertise">
       <p class="xi-overline">EXPERTISE &amp; EXPERIENCE</p>
       <h3 id="xi-expertise-title">경험 있는 전문가가 함께합니다.</h3>
@@ -32,7 +37,7 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 
   <section aria-labelledby="xi-program-title" class="xi-view xi-detail xi-program-view" data-view="programs" hidden>
     <button aria-label="메인 메뉴로 돌아가기" class="xi-back" data-xi-target="home" type="button">〈 <span>메인으로</span></button>
-    <div class="xi-detail-head"><p class="xi-overline">OUR PROGRAM</p><h2 id="xi-program-title">몸과 마음을 살피는<br /><em>다앤유의 하루.</em></h2><p>식사와 움직임부터 인지·일상 활동까지, 부모님께 필요한 도움을 살펴보세요.</p></div>
+    <div class="xi-detail-head"><p class="xi-overline">FOUR SPECIALIZED PROGRAMS</p><h2 id="xi-program-title">측정과 전문인력으로 설계한<br /><em>4대 특화 재활.</em></h2><p>보행·낙상, 파킨슨, 연하, 인지를 부모님의 상태와 일상에 맞춰 지원합니다.</p></div>
     <div aria-label="프로그램 카드 슬라이더" class="xi-carousel-wrap">
       <div aria-label="프로그램 소개 카드. 좌우로 넘기거나 이전·다음 버튼을 누르세요." class="xi-card-track" id="xi-card-track" tabindex="0">
         {programs.map((program, index) => (
@@ -42,7 +47,7 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
             ) : (
               <div class="xi-program-photo xi-pattern"><div aria-hidden="true" class="xi-shape-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="xi-photo-note">활동 영역 개념 이미지</span></div>
             )}
-            <div class="xi-program-body"><small>{program.index} / {program.overline}</small><h3>{program.title}</h3><p>{program.description}</p><div class="xi-program-meta"><span class="xi-topic">{program.topic}</span><span class="program-gallery-cue"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><rect height="15" rx="2.5" stroke="currentColor" stroke-width="1.6" width="18" x="3" y="4.5"></rect><circle cx="9" cy="10" r="1.7" fill="currentColor"></circle><path d="m5.5 17 4.2-4 3 2.8 2.2-2.1 3.6 3.3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>사진 {program.gallery.length}장 보기</span></div></div>
+            <div class="xi-program-body"><small>{program.index} / {program.overline}</small><h3>{program.title}</h3><p>{program.description}</p><p class="xi-program-proof">{program.proof}</p><div class="xi-program-meta"><span class="xi-topic">{program.topic}</span><span class="program-gallery-cue"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><rect height="15" rx="2.5" stroke="currentColor" stroke-width="1.6" width="18" x="3" y="4.5"></rect><circle cx="9" cy="10" r="1.7" fill="currentColor"></circle><path d="m5.5 17 4.2-4 3 2.8 2.2-2.1 3.6 3.3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>사진 {program.gallery.length}장 보기</span></div></div>
           </article>
         ))}
       </div>
@@ -55,9 +60,19 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
       <div class="xi-slider-arrows"><button id="xi-prev" type="button"><span aria-hidden="true">←</span> 이전</button><button id="xi-next" type="button">다음 <span aria-hidden="true">→</span></button></div>
     </div>
     <p class="xi-program-note">어르신마다 필요한 도움이 다르므로, 상담을 통해 부모님께 맞는 활동을 함께 찾아드립니다.</p>
+    <section aria-labelledby="xi-service-title" class="xi-service-section">
+      <p class="xi-overline">PRIVATE FAMILY CARE</p>
+      <h3 id="xi-service-title">센터를 나선 순간까지<br />보호자가 안심할 수 있도록</h3>
+      <div class="xi-service-phone" aria-label="다앤유 전용 앱 알림 예시">
+        <span>다앤유 안심알림</span>
+        <strong>김○○ 어르신이 오후 4시 20분<br />센터 차량에 탑승하셨습니다.</strong>
+        <small>방금 전</small>
+      </div>
+      <div class="xi-service-list">{specialServices.map((service) => <article><strong>{service.title}</strong><p>{service.description}</p></article>)}</div>
+    </section>
     <section aria-labelledby="xi-day-title" class="xi-mobile-day">
       <p class="xi-overline">A DAY WITH DA&amp;YOU</p>
-      <h3 id="xi-day-title">어르신의 속도에 맞춰 하루를 함께합니다.</h3>
+      <h3 id="xi-day-title">재활만큼 중요한, 즐겁고 편안한 하루</h3>
       <div>{dailyMoments.map((moment) => <article><small>{moment.index} / {moment.label}</small><strong>{moment.title.replace('\n', ' ')}</strong><p>{moment.description}</p></article>)}</div>
     </section>
   </section>

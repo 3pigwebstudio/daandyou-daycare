@@ -540,3 +540,84 @@ html.brand-intro-reveal .site-shell{opacity:1;transform:scale(1);filter:blur(0);
  .brand-intro-skip{top:max(13px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.brand-intro{display:none!important}.site-shell{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* v2.9 — Clear blue rehabilitation identity and four-specialty story. */
+:root{--ink:#102e4a;--muted:#526b7a;--sky:#c7ebf6;--ice:#f5fafc;--teal:#1976a8;--teal-dark:#102e4a;--warm:#f8fbfc;--line:#d7e6ed;--yellow:#f4cd45}
+.btn-primary,.mobile-call a{background:#146f9f}.btn-primary:hover{background:#0d5c89}
+.hero-board{background:radial-gradient(circle at 68% 5%,rgba(116,210,239,.3),transparent 27%),linear-gradient(145deg,#f7fbfd 0%,#e8f5fa 57%,#f9fbfc 100%)}
+.hero-board-title h1 em{color:#087caf}
+.hero-menu-program{background:#102e4a}.hero-menu-visit{background:#a8e2f3;color:#102e4a}.contact-section{background:#102e4a}
+.company-story{background:#fff;padding-bottom:0}
+.company-story-head{display:grid;grid-template-columns:.95fr 1.05fr;gap:92px;align-items:start}
+.company-story-copy{padding-top:17px;border-top:3px solid var(--yellow)}
+.company-story-copy p{margin:0 0 22px;color:var(--muted);font-size:18px;line-height:1.95}
+.company-story-copy strong{color:var(--ink)}
+.company-experience{display:grid;grid-template-columns:repeat(3,1fr);margin-top:62px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.company-experience-item{min-height:190px;padding:26px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.company-experience-item small{display:block;color:#1585b5;font-size:11px;font-weight:800;letter-spacing:.14em}
+.company-experience-item strong{display:block;margin:24px 0 8px;font-size:21px;letter-spacing:-.045em}
+.company-experience-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.company-statement{margin-top:70px;padding:74px 68px;background:#102e4a;color:#fff;position:relative;overflow:hidden}
+.company-statement::after{content:"";position:absolute;right:-120px;top:-170px;width:420px;height:420px;border:74px solid rgba(143,220,244,.16);border-radius:50%}
+.company-statement span{display:block;margin-bottom:22px;color:#8fdcf3;font-size:11px;font-weight:800;letter-spacing:.17em}
+.company-statement strong{position:relative;z-index:1;display:block;max-width:900px;font-size:clamp(32px,3.55vw,56px);line-height:1.42;letter-spacing:-.06em}
+.program-section{background:#f5fafc}
+.program-bento-lead{background:#102e4a}
+.program-bento-card-2{background:#e8f6fb}.program-bento-card-3{background:#f2f9fc}
+.program-bento-card-1 .program-bento-media img{object-position:50% 48%}.program-bento-card-2 .program-bento-media img{object-position:50% 42%}.program-bento-card-3 .program-bento-media img{object-position:50% 38%}.program-bento-card-4 .program-bento-media img{object-position:50% 43%}
+.program-bento-copy .program-proof{min-height:auto;margin-top:15px;padding-left:11px;border-left:3px solid var(--yellow);color:#174d69;font-size:12px;font-weight:750;line-height:1.55}
+.program-card-meta{width:100%}
+.special-service-section{background:#dff3fa;overflow:hidden}
+.service-layout{display:grid;grid-template-columns:1.05fr .72fr .82fr;gap:66px;align-items:center}
+.service-heading .section-copy{max-width:520px}
+.service-phone{position:relative;min-height:570px;padding:25px 23px;border:9px solid #fff;border-radius:42px;background:linear-gradient(155deg,#102e4a 0%,#146f9f 56%,#62c4e5 100%);box-shadow:0 34px 70px rgba(16,46,74,.2);color:#fff;overflow:hidden}
+.service-phone::before{content:"";position:absolute;right:-76px;top:105px;width:230px;height:230px;border:48px solid rgba(255,255,255,.11);border-radius:50%}
+.service-phone-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:10px}.service-phone-top b{font-size:12px}.service-phone-top i{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.service-phone-brand{position:relative;z-index:1;padding:66px 4px 42px}.service-phone-brand span{display:block;color:#bceafb;font-size:10px;font-weight:800;letter-spacing:.18em;margin-bottom:13px}.service-phone-brand strong{font-size:28px;line-height:1.34;letter-spacing:-.05em}
+.service-notification{position:relative;z-index:1;margin-top:12px;padding:18px 17px;border-radius:17px;background:#fff;color:var(--ink);box-shadow:0 13px 32px rgba(8,36,56,.16)}
+.service-notification span{display:block;color:#147eac;font-size:10px;font-weight:800;letter-spacing:.08em}.service-notification strong{display:block;margin:7px 0 5px;font-size:13px;line-height:1.55}.service-notification small{color:#718693;font-size:9px}
+.service-notification-light{background:#dff5fc}
+.service-list{border-top:1px solid rgba(16,46,74,.2)}
+.service-list article{display:flex;gap:22px;padding:28px 0;border-bottom:1px solid rgba(16,46,74,.2)}
+.service-list small{color:#0f7ead;font-size:12px;font-weight:800}.service-list strong{font-size:21px;letter-spacing:-.04em}.service-list p{margin:8px 0 0;color:#456678;font-size:14px;line-height:1.75}
+.day-section{background:#fff}.team-section{background:#f5fafc}
+
+@media(max-width:1100px) and (min-width:851px){
+ .company-story-head{gap:48px}.company-experience{grid-template-columns:repeat(2,1fr)}
+ .service-layout{grid-template-columns:1fr .75fr;gap:50px}.service-heading{grid-column:1/-1}.service-phone{min-height:520px;max-width:340px}.service-list{align-self:center}
+}
+
+@media(max-width:850px){
+ .xi-mobile-app{background:#f5fafc}
+ .xi-tile{background-color:#102e4a!important;background-image:radial-gradient(circle at 82% 17%,rgba(255,255,255,.46),transparent 34%),linear-gradient(100deg,var(--tile-overlay-start),var(--tile-overlay-end)),var(--tile-image)!important;background-size:cover!important;background-position:center!important;box-shadow:0 10px 26px rgba(16,46,74,.13)!important;color:#fff!important}
+ .xi-tile-a{--tile-overlay-start:rgba(14,94,139,.88);--tile-overlay-end:rgba(45,151,195,.42)}
+ .xi-tile-b{--tile-overlay-start:rgba(8,31,57,.92);--tile-overlay-end:rgba(10,72,112,.42);background-position:center 42%!important}
+ .xi-tile-c{--tile-overlay-start:rgba(143,220,244,.9);--tile-overlay-end:rgba(204,242,251,.54);color:#0b2d47!important}
+ .xi-tile::before,.xi-tile::after{display:none!important}
+ .xi-tile strong{text-shadow:0 2px 16px rgba(4,30,48,.16)}
+ .xi-tile-c strong{text-shadow:none}
+ .xi-detail-head em{color:#087caf}
+ .xi-company-history{margin-top:42px;padding:32px 23px 7px;background:#102e4a;color:#fff}
+ .xi-company-history h3{margin:8px 0 24px;font-size:27px;line-height:1.38;letter-spacing:-.05em}
+ .xi-company-history .xi-overline{color:#8fdcf3}
+ .xi-company-list{border-top:1px solid rgba(255,255,255,.22)}
+ .xi-company-list article{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.17)}
+ .xi-company-list small{color:var(--yellow);font-size:10px;font-weight:800}.xi-company-list strong{display:block;font-size:16px}.xi-company-list p{margin:5px 0 0;color:#c9e1eb;font-size:12px;line-height:1.6}
+ .xi-program-card{border-color:#d3e7ef;box-shadow:0 15px 32px rgba(16,46,74,.09)}
+ .xi-program-proof{min-height:auto!important;margin-top:15px!important;padding:10px 12px!important;border-left:3px solid var(--yellow);background:#edf8fc;color:#174d69!important;font-size:12px!important;font-weight:750;line-height:1.55!important}
+ .xi-service-section{margin-top:54px;padding:34px 23px;background:#dff3fa}
+ .xi-service-section h3{margin:8px 0 24px;font-size:28px;line-height:1.38;letter-spacing:-.05em}
+ .xi-service-phone{padding:24px 20px;border-radius:24px;background:linear-gradient(140deg,#102e4a,#147aaa);box-shadow:0 18px 38px rgba(16,46,74,.17);color:#fff}
+ .xi-service-phone>span{display:block;color:#9fe0f5;font-size:11px;font-weight:800}.xi-service-phone>strong{display:block;margin:13px 0 7px;font-size:16px;line-height:1.65}.xi-service-phone>small{font-size:10px;color:#c0deea}
+ .xi-service-list{margin-top:23px;border-top:1px solid #b5d9e6}.xi-service-list article{padding:18px 2px;border-bottom:1px solid #b5d9e6}.xi-service-list strong{font-size:17px}.xi-service-list p{margin:6px 0 0;color:#4c6878;font-size:13px;line-height:1.65}
+ .xi-mobile-day{margin-top:50px}
+ .xi-inline-cta,.mobile-call a{background:#146f9f}
+}
+
+@media(max-width:600px){
+ .xi-tile{border-radius:16px!important;padding:20px 21px}.xi-tile-index{top:20px;left:21px}.xi-tile-arrow{top:11px;right:12px}
+ .xi-tile strong{font-size:clamp(28px,8vw,34px)}.xi-tile-copy,.xi-tile>span:last-child{font-size:16px}
+ .xi-company-history,.xi-service-section{margin-left:-22px;margin-right:-22px}
+}
+
+@media(prefers-reduced-motion:reduce){.service-phone,.xi-tile{transition:none!important}}

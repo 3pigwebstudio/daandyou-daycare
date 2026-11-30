@@ -3,6 +3,7 @@ export interface Program {
   overline: string;
   title: string;
   description: string;
+  proof: string;
   topic: string;
   image?: MediaAsset;
   gallery: MediaAsset[];
@@ -40,7 +41,7 @@ export const center = {
   name: '강서다앤유재활 데이케어센터',
   shortName: '강서다앤유재활 데이케어센터',
   description:
-    '부모님의 편안한 하루를 재활 전문인력이 함께 살피는 서울 강서구의 강서다앤유재활 데이케어센터입니다. 재활운동과 인지·신체 활동, 식사, 건강, 정서, 등원·귀가 차량 지원까지 세심하게 함께합니다.',
+    '재활 전문기업 다앤유가 운영하는 서울 강서구의 강서다앤유재활 데이케어센터입니다. 데이터 기반 보행·낙상 기능훈련, LSVT BIG 기반 파킨슨 재활운동, 연하 기능 운동, 작업치료사 맞춤형 인지재활을 제공합니다.',
   logoUrl: 'https://cdn.imweb.me/thumbnail/20251118/380d41f33f811.png',
   websiteUrl: 'https://daandyou.com/',
   publicUrl: 'https://dnucare.co.kr/',
@@ -69,9 +70,14 @@ export const media = {
     alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 편안한 식사 참여를 돕는 모습',
     status: 'final',
   },
+  swallow: {
+    src: '/images/gallery/oral-support.jpg',
+    alt: '강서다앤유재활 데이케어센터에서 작업치료사가 어르신의 얼굴과 구강 움직임을 살피는 모습',
+    status: 'final',
+  },
   movement: {
-    src: '/images/activity-rehab-walking.jpg',
-    alt: '강서다앤유재활 데이케어센터에서 어르신이 지원 인력과 함께 보행·균형 활동에 참여하는 모습',
+    src: '/images/gallery/balance-course.jpg',
+    alt: '강서다앤유재활 데이케어센터에서 어르신이 다리를 높이 들어 장애물을 넘는 보행훈련 모습',
     status: 'final',
   },
   cognition: {
@@ -130,73 +136,88 @@ export const team: TeamMember[] = [
 export const programs: Program[] = [
   {
     index: '01',
-    overline: 'EATING & SWALLOWING',
-    title: '식이·연하 지원',
-    description: '식사 자세와 삼킴의 어려움을 세심하게 살펴, 매일의 식사 시간이 더 편안하고 안전하도록 돕습니다.',
-    topic: '식사 · 삼킴 · 일상',
-    image: media.mealSupport,
-    gallery: [
-      { ...media.mealSupport, caption: '편안한 식사 참여를 돕는 모습' },
-      { src: '/images/gallery/meal-guidance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사 상태를 살피는 모습', status: 'final', caption: '식사 상태를 곁에서 세심하게 확인합니다.' },
-      { src: '/images/gallery/oral-support.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 구강 움직임을 살피는 모습', status: 'final', caption: '식사와 삼킴에 필요한 구강 움직임을 살핍니다.' },
-      { src: '/images/gallery/meal-assistance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사를 돕는 모습', status: 'final', caption: '어르신의 속도에 맞춰 식사를 돕습니다.' },
-    ],
-  },
-  {
-    index: '02',
-    overline: 'MOVEMENT & BALANCE',
-    title: '파킨슨병 재활운동',
-    description: '파킨슨병 등 노인성 질병의 움직임 특성을 고려해, 걷기와 움직임을 어르신의 일상에 맞게 돕습니다.',
-    topic: '재활운동 · 신체활동 · 이동',
+    overline: 'GAIT DATA & FALL PREVENTION',
+    title: '데이터 기반 보행·낙상 기능훈련',
+    description: '이센케어 보행측정기로 무릎 움직임과 보행 패턴을 주기적으로 살펴 개인별 보행·균형 활동을 계획합니다.',
+    proof: '보행 분석 · 주기적 측정 · 맞춤 기능훈련',
+    topic: '보행 · 균형 · 낙상 예방',
     image: media.movement,
     gallery: [
-      { ...media.movement, caption: '지원 인력과 함께하는 보행·균형 활동' },
+      { ...media.movement, caption: '다리를 높이 들어 장애물을 넘는 보행훈련' },
       { src: '/images/gallery/walking-practice.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 보행선을 따라 걷는 모습', status: 'final', caption: '안전하게 보행선을 따라 걷습니다.' },
-      { src: '/images/gallery/balance-course.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 장애물 넘기 활동에 참여하는 모습', status: 'final', caption: '직원의 도움과 함께 균형 활동에 참여합니다.' },
       { src: '/images/gallery/step-balance.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 발판 위 균형 활동에 참여하는 모습', status: 'final', caption: '몸 상태에 맞춰 발판 위 움직임을 연습합니다.' },
     ],
   },
   {
-    index: '03',
-    overline: 'COGNITION & DAILY LIFE',
-    title: '인지·신체 활동',
-    description: '즐겁게 참여하는 인지·신체 활동으로 익숙한 일상과 자신감을 이어가실 수 있도록 돕습니다.',
-    topic: '인지 · 신체 · 참여',
-    image: media.cognition,
+    index: '02',
+    overline: 'PARKINSON · BIG MOVEMENT',
+    title: 'LSVT BIG 기반 파킨슨 재활운동',
+    description: '큰 움직임을 바탕으로 걷기, 균형, 자세와 일상동작을 어르신의 상태에 맞춰 반복적으로 연습합니다.',
+    proof: '재활 전문인력 전원 LSVT BIG 전문가과정 수료',
+    topic: '큰 움직임 · 보행 · 일상동작',
+    image: media.hero,
     gallery: [
-      { ...media.cognition, caption: '태블릿을 활용한 인지활동' },
-      { src: '/images/gallery/group-ball-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 공 활동에 참여하는 모습', status: 'final', caption: '함께 주고받으며 즐겁게 참여합니다.' },
-      { src: '/images/gallery/ring-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 링을 활용한 활동에 참여하는 모습', status: 'final', caption: '도구를 활용해 몸과 마음을 함께 움직입니다.' },
-      { src: '/images/gallery/seated-stretching.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 앉아서 신체활동에 참여하는 모습', status: 'final', caption: '안정된 자세에서 편안하게 활동합니다.' },
+      { ...media.hero, caption: '전문인력과 함께하는 큰 움직임 활동' },
+      { src: '/images/gallery/walking-practice.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 보행선을 따라 걷는 모습', status: 'final', caption: '안전하게 보행선을 따라 걷습니다.' },
+      { src: '/images/gallery/seated-stretching.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 앉아서 큰 움직임 활동에 참여하는 모습', status: 'final', caption: '안정된 자세에서 몸을 크게 움직입니다.' },
+    ],
+  },
+  {
+    index: '03',
+    overline: 'SWALLOWING FUNCTION',
+    title: '연하 기능 전문 재활운동',
+    description: '편안한 식사를 위해 얼굴·입 주변 근육의 움직임을 살피고 구강운동과 스트레칭을 함께합니다.',
+    proof: '얼굴·구강 근육 운동 · 자세 지원 · 식사 관찰',
+    topic: '연하 · 구강운동 · 스트레칭',
+    image: media.swallow,
+    gallery: [
+      { ...media.swallow, caption: '얼굴과 구강 움직임을 세심하게 살핍니다.' },
+      { ...media.mealSupport, caption: '식사 자세와 참여 모습을 함께 확인합니다.' },
+      { src: '/images/gallery/meal-guidance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사 상태를 살피는 모습', status: 'final', caption: '식사 상태를 곁에서 세심하게 확인합니다.' },
+      { src: '/images/gallery/meal-assistance.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 식사를 돕는 모습', status: 'final', caption: '어르신의 속도에 맞춰 식사를 돕습니다.' },
     ],
   },
   {
     index: '04',
-    overline: 'SOCIAL & EVERYDAY CARE',
-    title: '생활·건강·정서 지원',
-    description: '건강과 마음을 살피고 식사와 등원·귀가 차량 지원까지 챙기며, 센터에서 보내는 하루를 따뜻하게 함께합니다.',
-    topic: '일상생활 · 건강 · 정서',
-    image: media.daycareLife,
+    overline: 'COGNITION & DAILY LIFE',
+    title: '작업치료사 맞춤형 인지재활',
+    description: '작업치료사가 인지 상태와 생활 경험을 살펴 익숙한 일상과 자신감을 이어가는 활동을 구성합니다.',
+    proof: '작업치료사 설계 · 개인별 인지·일상 활동',
+    topic: '인지 · 일상생활 · 참여',
+    image: media.cognition,
     gallery: [
-      { ...media.daycareLife, caption: '함께 웃으며 참여하는 소그룹 활동' },
-      { src: '/images/gallery/relaxation-chair.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신이 편안하게 휴식하는 모습', status: 'final', caption: '활동 사이 편안한 휴식 시간을 가집니다.' },
-      { src: '/images/gallery/rest-care.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신의 휴식을 돕는 모습', status: 'final', caption: '건강 상태를 살피며 휴식을 돕습니다.' },
-      { src: '/images/gallery/warm-welcome.jpg', alt: '강서다앤유재활 데이케어센터에서 직원이 어르신들을 반갑게 맞이하는 모습', status: 'final', caption: '따뜻한 인사로 센터의 하루를 시작합니다.' },
+      { ...media.cognition, caption: '태블릿을 활용한 인지활동' },
+      { src: '/images/gallery/group-ball-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 공 활동에 참여하는 모습', status: 'final', caption: '함께 주고받으며 인지와 움직임을 연결합니다.' },
+      { src: '/images/gallery/ring-activity.jpg', alt: '강서다앤유재활 데이케어센터에서 어르신들이 링을 활용한 활동에 참여하는 모습', status: 'final', caption: '도구를 활용해 몸과 마음을 함께 움직입니다.' },
     ],
   },
 ];
 
+export const companyExperience = [
+  { title: '방문형 재활운동', description: '성인장애인 맞춤운동과 만성질환자를 위한 찾아가는 재활운동 서비스' },
+  { title: '통합돌봄 재활운동', description: '지역사회 통합돌봄사업 특화서비스 재활운동 제공' },
+  { title: '자립생활훈련', description: '성인 발달장애인의 지역사회 일상과 자립을 위한 훈련' },
+  { title: '기관 단체 프로그램', description: '다양한 기관의 대상과 환경에 맞춘 재활운동 프로그램' },
+  { title: '재활운동센터 운영', description: '마포구 기관방문형 다앤유 재활운동센터 운영 경험' },
+  { title: '스포츠바우처', description: '장애인스포츠바우처 제공기관으로 이어온 건강활동 지원' },
+] as const;
+
+export const specialServices = [
+  { title: '다앤유 전용 앱', description: '대상자별 안내와 센터 이용 정보를 다른 이용자와 구분해 보호자에게 전달합니다.' },
+  { title: '차량 승·하차 안심 알림', description: '센터 차량 이용 시 승차와 하차 시간을 보호자와 기관 담당자에게 알림으로 전합니다.' },
+] as const;
+
 export const dailyMoments: DailyMoment[] = [
   { index: '01', label: 'TOGETHER', title: '반갑게 맞이하는\n아침', description: '익숙한 얼굴과 따뜻한 인사로 하루를 시작합니다.' },
   { index: '02', label: 'MEAL', title: '맛있고 편안한\n식사', description: '식사 모습과 안전을 곁에서 세심하게 살핍니다.' },
-  { index: '03', label: 'ACTIVITY', title: '나에게 맞는\n활동과 움직임', description: '몸 상태와 속도에 맞춰 즐겁게 참여하도록 돕습니다.' },
-  { index: '04', label: 'REST', title: '마음 놓고 보내는\n쉼의 시간', description: '서두르지 않고 편안하게 쉬실 수 있도록 함께합니다.' },
+  { index: '03', label: 'ACTIVITY', title: '나에게 맞는\n활동과 움직임', description: '몸 상태와 속도에 맞춘 재활운동에 즐겁게 참여합니다.' },
+  { index: '04', label: 'EMOTION', title: '마음까지 즐거운\n예체능 활동', description: '음악·미술·공예 활동으로 정서적 안정과 즐거움을 나눕니다.' },
 ];
 
 export const trustFacts = [
-  { index: '01', title: '15년 이상 현장경력', description: '어르신과 가족의 마음을 이해하는 운영' },
-  { index: '02', title: '작업치료 전문인력', description: '몸 상태와 일상생활을 함께 살피는 돌봄' },
-  { index: '03', title: '간호·복지 협력', description: '건강부터 생활까지 이어지는 세심한 지원' },
+  { index: '01', title: '재활 전문기업의 경험', description: '방문재활부터 통합돌봄까지 이어온 전문성' },
+  { index: '02', title: '측정 기반 맞춤 훈련', description: '보행을 주기적으로 살펴 계획하는 기능훈련' },
+  { index: '03', title: '전문인력의 협력', description: '작업치료·간호·복지가 함께 살피는 하루' },
 ] as const;
 
 export const faqs: FaqItem[] = [

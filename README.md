@@ -13,7 +13,7 @@
 - **전환 UX:** 모든 주요 화면에서 3클릭 이내 전화 접근, 전화·길찾기 전환 이벤트 훅 구현
 - **검색·공유:** canonical, Open Graph, Twitter Card, sitemap, robots, LocalBusiness 구조화 데이터
 - **최종 도메인:** `https://dnucare.co.kr/` 등록·Cloudflare 연결·HTTPS 적용 완료
-- **디자인:** Calm Editorial Healthcare; 통합 색상 #206E88 / #193249 / #D8EAF3 / #27343B
+- **디자인:** Clear Blue Rehabilitation; 통합 색상 #102E4A / #146F9F / #DFF3FA / #F4CD45
 
 ## 로컬 실행
 
