@@ -648,5 +648,6 @@ html.brand-intro-reveal .site-shell{opacity:1;transform:scale(1);filter:blur(0);
  .program-section-title{display:block;white-space:normal}
  .program-section-title span{display:block;margin-bottom:.12em}
  .program-section-title strong{display:inline-block}
+ .xi-footnote{max-width:100%;padding:0 8px;word-break:normal;overflow-wrap:anywhere}
  .xi-detail-head>p:last-child,.xi-program-body p,.xi-program-proof,.xi-service-list p,.xi-expertise-list span{word-break:normal;overflow-wrap:anywhere}
 }
